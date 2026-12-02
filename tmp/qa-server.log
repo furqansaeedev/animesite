@@ -1,0 +1,118 @@
+
+> aime@0.1.0 start
+> next start
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.7:3000
+✓ Ready in 391ms
+✓ Running next.config.js took 53ms
+Error: Route "/": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by adding a dynamic data access (e.g. `await connection()`) before this call
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Render the value on the client with `"use client"`
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at cy (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:47997)
+    at cz (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:48266)
+    at cM (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:52432)
+    at f_ (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:404:49942)
+    at f1 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:404:54952)
+✦Aj WARN Arcjet will use 127.0.0.1 when missing public IP address in development mode
+✦Aj WARN Arcjet will use 127.0.0.1 when missing public IP address in development mode
+[31m[auth][error][0m JWTSessionError: Read more at https://errors.authjs.dev#jwtsessionerror
+[31m[auth][cause][0m: ek: Invalid Compact JWE
+    at t8 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:1:38584)
+    at t6 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:1:38760)
+    at Object.ru [as decode] (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:1:44299)
+    at oV (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:43684)
+    at o0 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:50420)
+    at async o5 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:55898)
+    at async C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\[root-of-the-server]__0f6pvh0znr733._.js:1:1732
+    at async C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0v411n700o0h9._.js:1:6498
+    at async C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\[root-of-the-server]__1vwkbijc1ymgu._.js:1:1990
+    at async r0.renderToResponse (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:5:14399)
+[31m[auth][details][0m: {}
+[31m[auth][error][0m JWTSessionError: Read more at https://errors.authjs.dev#jwtsessionerror
+[31m[auth][cause][0m: ew: "exp" claim timestamp check failed
+    at C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:1:40753
+    at t6 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:1:41146)
+    at async Object.ru [as decode] (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:1:44293)
+    at async oV (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:43676)
+    at async o0 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:50414)
+    at async o5 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:55898)
+    at async C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\[root-of-the-server]__0f6pvh0znr733._.js:1:1732
+    at async C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0v411n700o0h9._.js:1:6498
+    at async C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\[root-of-the-server]__1vwkbijc1ymgu._.js:1:1990
+    at async r0.renderToResponse (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:5:14399)
+[31m[auth][details][0m: {
+  "claim": "exp",
+  "reason": "check_failed",
+  "payload": {
+    "id": "cmx697p2l0000u9a4xdtimc9f",
+    "sub": "cmx697p2l0000u9a4xdtimc9f",
+    "role": "USER",
+    "sv": 0,
+    "username": "qa_atk05",
+    "iat": 1796223707,
+    "exp": 1796223587,
+    "jti": "1b85bc8e-1b31-4507-bcd8-063a0d8490f0"
+  }
+}
+Error: Route "/admin/users": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by adding a dynamic data access (e.g. `await connection()`) before this call
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Render the value on the client with `"use client"`
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at cy (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:47997)
+    at cz (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:48266)
+    at cM (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:52432)
+    at f_ (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:404:49942)
+    at f1 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:404:54952)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at v (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:71149)
+    at Object.authorize (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:74375)
+    at async oz (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:40959)
+    at async o0 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:50696)
+    at async o5 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:55898)
+    at async r0.renderToResponse (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:5:14399)
+    at async r0.executeRequest (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:5:17556)
+    at async Z (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_1sjlvpaiftf7x._.js:1:3112)
+    at async r0.handleResponse (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:1:134357)
+    at async ee (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_1sjlvpaiftf7x._.js:1:4104)
+✦Aj WARN Arcjet will use 127.0.0.1 when missing public IP address in development mode
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at Object.authorize (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:74073)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async oz (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:40959)
+    at async o0 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:50696)
+    at async o5 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_0x-59ed0m9p4q._.js:404:55898)
+    at async r0.renderToResponse (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:5:14399)
+    at async r0.executeRequest (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:5:17556)
+    at async Z (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_1sjlvpaiftf7x._.js:1:3112)
+    at async r0.handleResponse (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:1:134357)
+    at async ee (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\_1sjlvpaiftf7x._.js:1:4104)
+Error: Route "/admin/users": Next.js encountered the unstable value `crypto.getRandomValues()` while prerendering.
+
+This value can change between renders, so it must be either prerendered or computed later.
+
+Ways to fix this:
+  - [dynamic] Render at request time by adding a dynamic data access (e.g. `await connection()`) before this call
+  - [cache] Prerender and cache the value with `"use cache"`
+  - [client] Render the value on the client with `"use client"`
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
+    at cy (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:47997)
+    at cz (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:48266)
+    at cM (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:1:52432)
+    at f_ (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:404:49942)
+    at f1 (C:\Users\FURQAN SAEED\Documents\Qoder\2026-12-01\37257b24\.next\server\chunks\ssr\_1ha9r6202uunz._.js:404:54952)
