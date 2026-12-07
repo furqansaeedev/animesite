@@ -411,6 +411,7 @@ export async function getRecentEpisodes(prisma, take = 8) {
 export async function getUpcomingEpisodes(prisma, take = 20) {
   return prisma.episode.findMany({
     where: {
+      isPublished: true,
       airDate: { gt: new Date() },
       anime: { isPublished: true },
     },

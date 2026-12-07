@@ -13,7 +13,7 @@ const staticRoutes = [
   { path: "/drama", changeFrequency: "daily", priority: 0.8 },
   { path: "/miraculous", changeFrequency: "daily", priority: 0.8 },
   { path: "/schedule", changeFrequency: "daily", priority: 0.7 },
-  { path: "/download", changeFrequency: "weekly", priority: 0.5 },
+  { path: "/cartoons", changeFrequency: "daily", priority: 0.8 },
 ];
 
 export default async function sitemap() {

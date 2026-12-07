@@ -142,11 +142,11 @@ async function AnimeDetail({ params }) {
 
         <div className="shell relative py-12 lg:py-20">
           <Link
-            href="/series"
+            href="/"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink-subtle transition hover:text-gold-200"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Back to catalog
+            Back to home
           </Link>
 
           <div className="mt-6 grid gap-8 sm:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">

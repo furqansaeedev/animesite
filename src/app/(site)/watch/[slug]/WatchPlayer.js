@@ -32,12 +32,6 @@ const CLICK_DELAY_MS = 220;
 
 const SPEED_OPTIONS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
-const SCREEN_MODES = [
-  { id: "fit", label: "Fit", objectFit: "object-contain" },
-  { id: "crop", label: "Crop", objectFit: "object-cover" },
-  { id: "stretch", label: "Stretch", objectFit: "object-fill" },
-];
-
 const QUALITY_RANK = { Q1080: 4, Q720: 3, Q360: 2, Q240: 1, UNKNOWN: 0 };
 
 const CENTER_BUTTON =
@@ -75,7 +69,7 @@ function Pill({ active, onClick, children }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+      className={`rounded-full px-2 py-1 text-[0.66rem] font-medium transition sm:px-3 sm:py-1.5 sm:text-xs ${
         active
           ? "bg-gold-500 text-night-950 shadow-gold-glow"
           : "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
@@ -128,8 +122,6 @@ export default function WatchPlayer({
   const [volume, setVolume] = useState(1);
   const [muted, setMuted] = useState(false);
   const [rate, setRate] = useState(1);
-  const [screenMode, setScreenMode] = useState("fit");
-  const [rotation, setRotation] = useState(0);
   const [locked, setLocked] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [controlsVisible, setControlsVisible] = useState(true);
@@ -619,9 +611,6 @@ export default function WatchPlayer({
       : qualityLabel(activeSource);
   const callbackUrl = `/watch/${animeSlug}?ep=${episodeNumber}`;
   const canDownload = Boolean(activeSource.isDownloadable && activeSource.assetId);
-  const objectFitClass =
-    SCREEN_MODES.find((mode) => mode.id === screenMode)?.objectFit ??
-    "object-contain";
   const chromeVisible = !locked && (controlsVisible || !playing || settingsOpen);
 
   const chromeClass = `transition-opacity duration-300 ${
@@ -702,8 +691,7 @@ export default function WatchPlayer({
               setMuted(event.currentTarget.muted);
             }}
             onError={handleMediaError}
-            className={`absolute inset-0 h-full w-full bg-black transition-transform duration-300 ${objectFitClass}`}
-            style={{ transform: `rotate(${rotation}deg)` }}
+            className="absolute inset-0 h-full w-full bg-black object-contain"
           />
 
           {!ready || waiting ? (
@@ -723,7 +711,7 @@ export default function WatchPlayer({
           />
 
           <p
-            className={`pointer-events-none absolute left-0 right-16 top-0 z-20 truncate p-3 pr-2 text-sm font-semibold text-ink drop-shadow-lg sm:p-4 sm:text-base ${chromeClass}`}
+            className={`pointer-events-none absolute left-0 right-24 top-0 z-20 truncate p-3 pr-2 text-sm font-semibold text-ink drop-shadow-lg sm:p-4 sm:text-base ${chromeClass}`}
           >
             {animeTitle}
             <span className="text-ink-muted"> · E{episodeNumber}</span>
@@ -833,8 +821,8 @@ export default function WatchPlayer({
               </span>
             </div>
 
-            <div className="mt-2 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
+            <div className="mt-2 flex items-center justify-between gap-1 sm:gap-2">
+              <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
                 <button
                   type="button"
                   onClick={() => setLocked(true)}
@@ -875,7 +863,7 @@ export default function WatchPlayer({
                 />
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -883,7 +871,7 @@ export default function WatchPlayer({
                     bumpControls();
                   }}
                   aria-label={`Quality: ${qualityText}`}
-                  className={`${CHIP} max-w-36 truncate`}
+                  className={`${CHIP} max-w-24 truncate sm:max-w-36`}
                 >
                   {qualityText}
                 </button>
@@ -897,14 +885,6 @@ export default function WatchPlayer({
                     <PictureInPicture2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 ) : null}
-                <button
-                  type="button"
-                  onClick={() => setRotation((value) => (value + 90) % 360)}
-                  aria-label="Rotate video"
-                  className={ICON_BUTTON}
-                >
-                  <RotateCw className="h-4 w-4" aria-hidden="true" />
-                </button>
                 <button
                   type="button"
                   onClick={toggleFullscreen}
@@ -925,25 +905,25 @@ export default function WatchPlayer({
             <div
               role="dialog"
               aria-label="Player settings"
-              className="absolute right-2 top-14 z-40 max-h-[min(75%,22rem)] w-[min(19rem,calc(100%-1rem))] overflow-y-auto rounded-2xl border border-white/10 bg-night-900/95 p-4 shadow-card backdrop-blur-md sm:right-3"
+              className="absolute inset-x-2 bottom-2 z-40 max-h-[calc(100%-1rem)] overflow-y-auto rounded-2xl border border-white/10 bg-night-900/95 p-3 pb-1.5 shadow-card backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:right-3 sm:top-14 sm:max-h-[min(75%,22rem)] sm:w-[19rem] sm:p-4"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-ink">Settings</p>
+                <p className="text-[0.8rem] font-semibold text-ink sm:text-sm">Settings</p>
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(false)}
                   aria-label="Close settings"
-                  className="grid h-7 w-7 place-items-center rounded-full text-ink-muted transition hover:bg-white/10 hover:text-ink"
+                  className="grid h-6 w-6 place-items-center rounded-full text-ink-muted transition hover:bg-white/10 hover:text-ink sm:h-7 sm:w-7"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <section className="mt-4">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-ink-subtle">
+              <section className="mt-2 sm:mt-4">
+                <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-ink-subtle sm:text-[0.62rem]">
                   Quality
                 </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-1 flex flex-wrap gap-1.5 sm:mt-2">
                   <Pill active={choice === "auto"} onClick={() => selectQuality("auto")}>
                     Auto ({qualityLabel(initialSource)})
                   </Pill>
@@ -959,11 +939,11 @@ export default function WatchPlayer({
                 </div>
               </section>
 
-              <section className="mt-4">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-ink-subtle">
+              <section className="mt-2 sm:mt-4">
+                <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-ink-subtle sm:text-[0.62rem]">
                   Speed
                 </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-1 flex flex-wrap gap-1 sm:mt-2 sm:gap-1.5">
                   {SPEED_OPTIONS.map((speed) => (
                     <Pill
                       key={speed}
@@ -971,23 +951,6 @@ export default function WatchPlayer({
                       onClick={() => applyRate(speed)}
                     >
                       {speed}x
-                    </Pill>
-                  ))}
-                </div>
-              </section>
-
-              <section className="mt-4">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-ink-subtle">
-                  Screen
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {SCREEN_MODES.map((mode) => (
-                    <Pill
-                      key={mode.id}
-                      active={screenMode === mode.id}
-                      onClick={() => setScreenMode(mode.id)}
-                    >
-                      {mode.label}
                     </Pill>
                   ))}
                 </div>
