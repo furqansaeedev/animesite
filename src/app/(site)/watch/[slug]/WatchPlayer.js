@@ -35,7 +35,7 @@ const SPEED_OPTIONS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 const QUALITY_RANK = { Q1080: 4, Q720: 3, Q360: 2, Q240: 1, UNKNOWN: 0 };
 
 const CENTER_BUTTON =
-  "relative grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65 sm:h-12 sm:w-12";
+  "relative grid h-9 w-9 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65 sm:h-12 sm:w-12";
 const ICON_BUTTON =
   "grid h-9 w-9 place-items-center rounded-lg text-white/85 transition hover:bg-white/10 hover:text-white";
 const ROUND_BUTTON =
@@ -695,7 +695,11 @@ export default function WatchPlayer({
           />
 
           {!ready || waiting ? (
-            <span className="pointer-events-none absolute inset-0 z-10 grid place-items-center">
+            <span
+              className={`pointer-events-none absolute inset-x-0 top-8 bottom-24 z-10 grid place-items-center transition-opacity duration-300 sm:inset-y-0 ${
+                chromeVisible ? "opacity-0 sm:opacity-100" : "opacity-100"
+              }`}
+            >
               <span className="inline-flex items-center gap-2 rounded-full bg-night-950/80 px-3 py-1.5 text-xs text-ink-muted">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 {ready ? "Buffering…" : "Loading source…"}
@@ -711,7 +715,7 @@ export default function WatchPlayer({
           />
 
           <p
-            className={`pointer-events-none absolute left-0 right-24 top-0 z-20 truncate p-3 pr-2 text-sm font-semibold text-ink drop-shadow-lg sm:p-4 sm:text-base ${chromeClass}`}
+            className={`pointer-events-none absolute left-0 right-24 top-0 z-20 truncate p-2 pr-2 text-xs font-semibold text-ink drop-shadow-lg sm:p-4 sm:text-base ${chromeClass}`}
           >
             {animeTitle}
             <span className="text-ink-muted"> · E{episodeNumber}</span>
@@ -758,7 +762,7 @@ export default function WatchPlayer({
           )}
 
           <div
-            className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-5 sm:gap-9 ${chromeClass}`}
+            className={`pointer-events-none absolute inset-x-0 top-8 bottom-24 z-20 flex items-center justify-center gap-3 sm:inset-y-0 sm:gap-9 ${chromeClass}`}
           >
             <button
               type="button"
@@ -775,7 +779,7 @@ export default function WatchPlayer({
               type="button"
               onClick={togglePlay}
               aria-label={playing ? "Pause" : "Play"}
-              className="pointer-events-auto grid h-14 w-14 place-items-center rounded-full bg-gold-500 text-night-950 shadow-gold-glow transition hover:bg-gold-400 sm:h-16 sm:w-16"
+              className="pointer-events-auto grid h-12 w-12 place-items-center rounded-full bg-gold-500 text-night-950 shadow-gold-glow transition hover:bg-gold-400 sm:h-16 sm:w-16"
             >
               {playing ? (
                 <Pause className="h-6 w-6 fill-current" aria-hidden="true" />
@@ -800,7 +804,7 @@ export default function WatchPlayer({
           </div>
 
           <div
-            className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pb-2.5 pt-12 sm:px-4 ${chromeClass}`}
+            className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pb-2 pt-4 sm:px-4 sm:pb-2.5 sm:pt-12 ${chromeClass}`}
           >
             <div className="flex items-center gap-3">
               <span className="w-10 shrink-0 text-right text-[0.68rem] tabular-nums text-white/85 sm:w-12 sm:text-xs">
@@ -821,7 +825,7 @@ export default function WatchPlayer({
               </span>
             </div>
 
-            <div className="mt-2 flex items-center justify-between gap-1 sm:gap-2">
+            <div className="mt-1.5 flex items-center justify-between gap-1 sm:mt-2 sm:gap-2">
               <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
                 <button
                   type="button"

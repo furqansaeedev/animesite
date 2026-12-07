@@ -24,6 +24,7 @@ import {
   ANIME_STATUS_LABELS,
   ANIME_TYPE_LABELS,
   MEDIA_QUALITY_LABELS,
+  WEEKDAY_LABELS,
   getSeasonLabel,
 } from "@/lib/anime-meta";
 import { getAnimeDetails, getWatchlistEntry } from "@/lib/catalog";
@@ -124,6 +125,16 @@ async function AnimeDetail({ params }) {
           (asset) => asset.kind === "HLS" || asset.kind === "MP4",
         ),
     );
+
+  const schedule = anime.releaseSchedule;
+  const scheduledNext =
+    schedule?.isActive &&
+    schedule.nextEpisodeNumber &&
+    !anime.episodes.some(
+      (episode) => episode.number === schedule.nextEpisodeNumber,
+    )
+      ? schedule
+      : null;
 
   return (
     <div>
@@ -334,6 +345,33 @@ async function AnimeDetail({ params }) {
                 className="mt-5"
               />
             )}
+
+            {scheduledNext ? (
+              <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-white/5 bg-surface/60 p-4 sm:flex-row sm:items-center">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.03] font-display text-sm text-gold-200">
+                  {scheduledNext.nextEpisodeNumber}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-ink">
+                    Episode {scheduledNext.nextEpisodeNumber}
+                  </p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.68rem] text-ink-subtle">
+                    <span className="inline-flex items-center gap-1">
+                      <CalendarDays className="h-3 w-3" aria-hidden="true" />
+                      {WEEKDAY_LABELS[scheduledNext.dayOfWeek] ??
+                        scheduledNext.dayOfWeek}{" "}
+                      · {scheduledNext.releaseTime}{" "}
+                      <span className="text-ink-subtle/70">
+                        {scheduledNext.timezone}
+                      </span>
+                    </span>
+                  </p>
+                </div>
+                <span className="w-fit rounded-full border border-sky-500/25 bg-sky-500/10 px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-sky-300">
+                  Scheduled
+                </span>
+              </div>
+            ) : null}
           </section>
 
           <ReviewsSection

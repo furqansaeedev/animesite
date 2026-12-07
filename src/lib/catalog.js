@@ -613,6 +613,15 @@ export async function getAnimeDetails(prisma, slug) {
           },
         },
       },
+      releaseSchedule: {
+        select: {
+          dayOfWeek: true,
+          releaseTime: true,
+          timezone: true,
+          nextEpisodeNumber: true,
+          isActive: true,
+        },
+      },
     },
   });
 
