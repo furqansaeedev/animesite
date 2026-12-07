@@ -163,6 +163,17 @@ export const episodePayloadSchema = z.object({
   thumbnailUrl: optionalImageRef,
   durationSeconds: optionalInt(1, 86400),
   airDate: optionalDate,
+  airTime: z
+    .string()
+    .trim()
+    .max(5)
+    .optional()
+    .nullable()
+    .refine(
+      (value) => !value || /^([01]\d|2[0-3]):[0-5]\d$/.test(value),
+      "Use 24-hour time such as 18:30.",
+    )
+    .transform((value) => value || null),
   isPublished: z.boolean().optional(),
   sourceUrl: optionalVideoRef,
   sourceKind: z.enum(["MP4", "HLS", "EMBED"]).optional(),

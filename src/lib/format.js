@@ -16,9 +16,35 @@ export function formatDateTime(value) {
   return date ? format(date, "MMM d, yyyy · HH:mm") : null;
 }
 
-export function formatTime(value, pattern = "HH:mm") {
+// Air dates are stored as UTC; these formatters pin the display to UTC so the
+// calendar date and time an admin entered never shift with the server zone.
+const utcWeekdayDate = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const utcClockTime = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "UTC",
+});
+const utcCalendarDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export function formatTime(value) {
   const date = toDate(value);
-  return date ? format(date, pattern) : null;
+  return date ? utcClockTime.format(date) : null;
+}
+
+export function formatUtcDate(value) {
+  const date = toDate(value);
+  return date ? utcCalendarDate.format(date) : null;
 }
 
 export function formatRelativeDate(value) {
@@ -31,7 +57,7 @@ export function formatRelativeDate(value) {
 
 export function formatWeekdayDate(value) {
   const date = toDate(value);
-  return date ? format(date, "EEE, MMM d") : null;
+  return date ? utcWeekdayDate.format(date) : null;
 }
 
 export function formatDuration(seconds) {

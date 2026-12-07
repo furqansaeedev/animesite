@@ -64,6 +64,9 @@ export default async function EditEpisodePage({ params }) {
     airDate: episode.airDate
       ? episode.airDate.toISOString().slice(0, 10)
       : "",
+    airTime: episode.airDate
+      ? episode.airDate.toISOString().slice(11, 16)
+      : "",
     isPublished: episode.isPublished,
     sourceUrl: "",
     sourceKind: "MP4",

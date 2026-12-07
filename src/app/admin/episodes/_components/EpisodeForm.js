@@ -170,6 +170,19 @@ export default function EpisodeForm({
               {...register("airDate")}
             />
           </Field>
+          <Field
+            label="Air time (UTC)"
+            htmlFor="airTime"
+            error={errors.airTime?.message}
+            hint="Optional. Leave blank to keep 00:00."
+          >
+            <input
+              id="airTime"
+              type="time"
+              className="input"
+              {...register("airTime")}
+            />
+          </Field>
           <div className="flex items-end">
             <ToggleField
               label="Published"

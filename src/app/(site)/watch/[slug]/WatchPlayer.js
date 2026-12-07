@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -80,6 +80,12 @@ function Pill({ active, onClick, children }) {
   );
 }
 
+// Picture-in-picture availability never changes at runtime, so the store
+// needs no subscriptions; reading it this way keeps the value hydration-safe.
+function subscribePipSupport() {
+  return () => {};
+}
+
 export default function WatchPlayer({
   animeSlug,
   animeTitle,
@@ -126,8 +132,12 @@ export default function WatchPlayer({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [controlsVisible, setControlsVisible] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [pipSupported, setPipSupported] = useState(false);
   const [isPip, setIsPip] = useState(false);
+  const pipSupported = useSyncExternalStore(
+    subscribePipSupport,
+    () => Boolean(document.pictureInPictureEnabled),
+    () => false,
+  );
 
   const activeSource =
     choice === "auto"
@@ -382,7 +392,6 @@ export default function WatchPlayer({
   }, [episodeId, isAuthenticated]);
 
   useEffect(() => {
-    setPipSupported(Boolean(document.pictureInPictureEnabled));
     const video = videoRef.current;
     if (!video) return;
 

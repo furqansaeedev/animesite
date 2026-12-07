@@ -58,6 +58,7 @@ export default async function NewEpisodePage({ searchParams }) {
             thumbnailUrl: "",
             durationSeconds: null,
             airDate: "",
+            airTime: "",
             isPublished: false,
             sourceUrl: "",
             sourceKind: "MP4",

@@ -36,6 +36,7 @@ import {
   formatDuration,
   formatEpisodeCount,
   formatRating,
+  formatUtcDate,
 } from "@/lib/format";
 
 export async function generateMetadata({ params }) {
@@ -290,7 +291,7 @@ async function AnimeDetail({ params }) {
                           {episode.airDate ? (
                             <span className="inline-flex items-center gap-1">
                               <CalendarDays className="h-3 w-3" aria-hidden="true" />
-                              {formatDate(episode.airDate)}
+                              {formatUtcDate(episode.airDate)}
                             </span>
                           ) : null}
                           {duration ? <span>{duration}</span> : null}

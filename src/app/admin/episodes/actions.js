@@ -6,6 +6,22 @@ import { requireAdminAction } from "@/lib/admin/guard";
 import { logAdminActivity } from "@/lib/admin/activity";
 import { episodePayloadSchema } from "@/lib/validation/admin";
 
+// Air dates are stored as UTC; the form captures a date and an optional time.
+function combineAirDate(date, time) {
+  if (!date) return null;
+  if (!time) return date;
+  const [hours, minutes] = time.split(":").map(Number);
+  return new Date(
+    Date.UTC(
+      date.getUTCFullYear(),
+      date.getUTCMonth(),
+      date.getUTCDate(),
+      hours,
+      minutes,
+    ),
+  );
+}
+
 export async function saveEpisode({ id = null, values }) {
   let admin;
   try {
@@ -37,7 +53,7 @@ export async function saveEpisode({ id = null, values }) {
     synopsis: data.synopsis,
     thumbnailUrl: data.thumbnailUrl,
     durationSeconds: data.durationSeconds ?? null,
-    airDate: data.airDate ?? null,
+    airDate: combineAirDate(data.airDate, data.airTime),
     isPublished: Boolean(data.isPublished),
   };
 

@@ -4,7 +4,7 @@ import { requireAdminPage } from "@/lib/admin/guard";
 import { getPrisma } from "@/lib/prisma";
 import { getPagination, getPaginationMeta } from "@/lib/pagination";
 import { toURLSearchParams } from "@/lib/search-params";
-import { formatDate, formatDuration } from "@/lib/format";
+import { formatDuration, formatUtcDate } from "@/lib/format";
 import AdminPageHeader from "../_components/AdminPageHeader";
 import EmptyPanel from "../_components/EmptyPanel";
 import FilterBar from "../_components/FilterBar";
@@ -161,7 +161,7 @@ export default async function AdminEpisodesPage({ searchParams }) {
                   <p className="mt-1 text-xs text-ink-subtle">
                     {episode.anime.title}
                     {episode.airDate
-                      ? ` · aired ${formatDate(episode.airDate)}`
+                      ? ` · aired ${formatUtcDate(episode.airDate)}`
                       : ""}
                     {episode.durationSeconds
                       ? ` · ${formatDuration(episode.durationSeconds)}`
