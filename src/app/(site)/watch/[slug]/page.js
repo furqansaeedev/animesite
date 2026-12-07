@@ -67,7 +67,17 @@ async function WatchContent({ params, searchParams }) {
   const initialPosition =
     progress && !progress.completed ? progress.positionSeconds : 0;
 
-  const source = await buildPlaybackSource(asset);
+  const playableSources = (
+    await Promise.all(
+      (episode?.mediaAssets ?? [])
+        .filter((entry) => entry.kind === "MP4" || entry.kind === "HLS")
+        .map((entry) => buildPlaybackSource(entry)),
+    )
+  ).filter(Boolean);
+  const initialSource =
+    playableSources.find((entry) => entry.assetId === asset?.id) ??
+    playableSources[0] ??
+    null;
 
   const hrefForEpisode = (number) =>
     buildPathWithParams(
@@ -114,10 +124,11 @@ async function WatchContent({ params, searchParams }) {
 
       <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         <div className="min-w-0">
-          {source ? (
+          {initialSource ? (
             <WatchPlayer
-              key={source.assetId}
+              key={initialSource.assetId}
               animeSlug={anime.slug}
+              animeTitle={anime.title}
               episodeId={episode.id}
               episodeNumber={episode.number}
               posterUrl={
@@ -126,7 +137,8 @@ async function WatchContent({ params, searchParams }) {
                 anime.thumbnailUrl ??
                 anime.posterUrl
               }
-              source={source}
+              sources={playableSources}
+              initialSourceId={initialSource.assetId}
               initialPosition={initialPosition}
               isAuthenticated={Boolean(user)}
             />

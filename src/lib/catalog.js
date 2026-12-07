@@ -708,6 +708,7 @@ export async function getWatchPageData(prisma, slug, requestedNumber) {
           label: true,
           url: true,
           durationSeconds: true,
+          isDownloadable: true,
         },
       },
     },

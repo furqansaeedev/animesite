@@ -99,6 +99,7 @@ export async function buildPlaybackSource(asset) {
     kind: asset.kind,
     quality: asset.quality ?? "UNKNOWN",
     label: asset.label ?? null,
+    isDownloadable: Boolean(asset.isDownloadable),
     expiresAt: null,
   };
 
