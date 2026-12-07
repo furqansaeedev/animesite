@@ -81,17 +81,28 @@ const optionalText = (max) =>
     .nullable()
     .transform((value) => value || null);
 
-const optionalDate = z
-  .string()
-  .trim()
-  .max(40)
-  .optional()
-  .nullable()
-  .refine(
-    (value) => !value || !Number.isNaN(Date.parse(value)),
-    "Enter a valid date.",
-  )
-  .transform((value) => (value ? new Date(value) : null));
+// Accepts the raw form value ("YYYY-MM-DD" or "") and its own parsed output
+// (a Date), because the client resolver sends parsed values back to the server
+// action, which validates them again.
+const optionalDate = z.preprocess(
+  (value) =>
+    value instanceof Date
+      ? Number.isNaN(value.getTime())
+        ? ""
+        : value.toISOString()
+      : value,
+  z
+    .string()
+    .trim()
+    .max(40)
+    .optional()
+    .nullable()
+    .refine(
+      (value) => !value || !Number.isNaN(Date.parse(value)),
+      "Enter a valid date.",
+    )
+    .transform((value) => (value ? new Date(value) : null)),
+);
 
 const optionalInt = (min, max) =>
   z.number().int().min(min).max(max).optional().nullable();
