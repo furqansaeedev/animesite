@@ -12,7 +12,7 @@ import {
 import { getSeasonLabel } from "@/lib/anime-meta";
 import { formatEpisodeCount } from "@/lib/format";
 
-const AUTO_ADVANCE_MS = 8000;
+const AUTO_ADVANCE_MS = 4000;
 
 export default function FeaturedHero({ items = [] }) {
   const [index, setIndex] = useState(0);
@@ -54,13 +54,15 @@ export default function FeaturedHero({ items = [] }) {
   return (
     <section className="relative overflow-hidden border-b border-white/5">
       <div key={featured.id} className="absolute inset-0 animate-fade-in">
-        <PosterImage
-          src={backdrop}
-          alt=""
-          priority={index === 0}
-          sizes="100vw"
-          className="opacity-70"
-        />
+        <div className="animate-hero-zoom absolute inset-0 overflow-hidden">
+          <PosterImage
+            src={backdrop}
+            alt=""
+            priority={index === 0}
+            sizes="100vw"
+            className="opacity-70"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/60 to-night-950/10"
@@ -154,8 +156,8 @@ export default function FeaturedHero({ items = [] }) {
         </div>
       </div>
 
-      <div className="shell relative hidden gap-12 py-16 pb-28 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24 lg:pb-32">
-        <div key={`${featured.id}-copy`} className="animate-fade-up">
+      <div className="shell relative hidden gap-12 py-16 pb-28 lg:grid lg:min-h-[30rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-16 lg:py-24 lg:pb-32">
+        <div key={`${featured.id}-copy`} className="animate-fade-up min-w-0">
           <p className="eyebrow">
             <span aria-hidden="true" className="h-px w-10 bg-gold-500/60" />
             <span className="text-gold-300">#{String(index + 1).padStart(2, "0")}</span>{" "}
@@ -223,7 +225,7 @@ export default function FeaturedHero({ items = [] }) {
           </div>
         </div>
 
-        <div className="relative ml-auto w-full max-w-[360px]">
+        <div className="relative ml-auto w-full max-w-[340px]">
           <div
             aria-hidden="true"
             className="animate-drift pointer-events-none absolute -inset-10 rounded-[3rem] bg-gold-500/15 blur-3xl"
@@ -266,7 +268,7 @@ export default function FeaturedHero({ items = [] }) {
               onClick={() => goTo(1)}
               disabled={items.length < 2}
               aria-label="Next spotlight"
-              className="grid h-10 w-10 place-items-center rounded-full border border-gold-500/40 bg-gold-500/10 text-gold-200 backdrop-blur transition hover:border-gold-500/60 hover:text-gold-100 disabled:cursor-not-allowed disabled:opacity-40"
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-night-950/70 text-ink-muted backdrop-blur transition hover:border-gold-500/40 hover:bg-gold-500/5 hover:text-gold-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>

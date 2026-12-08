@@ -59,6 +59,15 @@ export default function RootLayout({ children }) {
       className={`${manrope.variable} ${cinzel.variable}`}
     >
       <body>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          <div className="absolute -right-28 -top-32 h-64 w-64 sm:h-80 sm:w-80">
+            <div className="absolute -inset-14 rounded-full bg-gold-500/10 blur-3xl" />
+            <div className="site-moon absolute inset-0 rounded-full opacity-70" />
+          </div>
+        </div>
         {children}
         <Toaster theme="dark" position="bottom-right" closeButton />
       </body>

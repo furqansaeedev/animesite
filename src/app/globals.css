@@ -44,6 +44,7 @@
   --animate-fade-in: fade-in 0.5s var(--ease-cinematic) both;
   --animate-drift: drift 18s ease-in-out infinite;
   --animate-shimmer: shimmer 2.8s linear infinite;
+  --animate-hero-zoom: hero-zoom 3.6s var(--ease-cinematic) 0.1s both;
 
   @keyframes fade-up {
     from {
@@ -64,6 +65,15 @@
     to {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
     }
   }
 
@@ -240,6 +250,20 @@
     background-size: 18px 18px;
     mask-image: radial-gradient(ellipse 72% 82% at 70% 40%, black 8%, transparent 72%);
     -webkit-mask-image: radial-gradient(ellipse 72% 82% at 70% 40%, black 8%, transparent 72%);
+  }
+
+  .site-moon {
+    background: radial-gradient(
+      circle at 36% 32%,
+      #fff9ea 0%,
+      #f8e5ad 35%,
+      #e6c76e 65%,
+      #c09b2f 88%,
+      #8a6c19 100%
+    );
+    box-shadow:
+      inset -20px -24px 60px rgba(3, 5, 9, 0.55),
+      0 0 80px 24px rgba(212, 175, 55, 0.14);
   }
 
   .rail {
