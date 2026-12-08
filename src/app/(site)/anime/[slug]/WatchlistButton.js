@@ -11,6 +11,7 @@ export default function WatchlistButton({
   initialSaved = false,
   isAuthenticated = false,
   callbackUrl,
+  variant = "primary",
 }) {
   const router = useRouter();
   const [saved, setSaved] = useState(initialSaved);
@@ -65,7 +66,7 @@ export default function WatchlistButton({
       onClick={toggleWatchlist}
       disabled={pending}
       aria-pressed={saved}
-      className={`${saved ? "btn btn-outline" : "btn btn-gold"} disabled:opacity-70`}
+      className={`${saved || variant === "outline" ? "btn btn-outline" : "btn btn-gold"} disabled:opacity-70`}
     >
       {pending ? (
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

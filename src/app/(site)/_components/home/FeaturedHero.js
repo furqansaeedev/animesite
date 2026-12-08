@@ -59,23 +59,102 @@ export default function FeaturedHero({ items = [] }) {
           alt=""
           priority={index === 0}
           sizes="100vw"
-          className="opacity-60"
+          className="opacity-70"
         />
         <div
           aria-hidden="true"
-          className="absolute -left-1/4 top-0 h-full w-2/3 -skew-x-12 bg-gradient-to-r from-night-950 via-night-950/80 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/60 to-night-950/10"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/65 to-night-950/20"
+          className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/10 to-night-950/20"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/15 to-night-950/35"
+          className="hero-glow pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full blur-3xl lg:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-glow pointer-events-none absolute -top-40 right-[-6%] hidden h-[36rem] w-[36rem] rounded-full blur-3xl lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-dots pointer-events-none absolute inset-0 hidden lg:block"
         />
       </div>
 
-      <div className="shell relative grid gap-12 py-16 pb-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24 lg:pb-32">
+      <div className="shell relative pb-28 pt-14 lg:hidden">
+        <div
+          key={`${featured.id}-mobile`}
+          className="animate-fade-up relative overflow-hidden rounded-3xl border border-gold-500/25 bg-night-950/70 p-5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+        >
+          <p className="eyebrow">
+            <span aria-hidden="true" className="h-px w-8 bg-gold-500/60" />
+            <span className="text-gold-300">#{String(index + 1).padStart(2, "0")}</span>{" "}
+            Spotlight{seasonLabel ? ` · ${seasonLabel}` : ""}
+          </p>
+
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_6rem] gap-4 sm:grid-cols-[minmax(0,1fr)_7.5rem]">
+            <div className="min-w-0">
+              <h1 className="font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+                <span className="bg-gradient-to-br from-gold-100 via-gold-300 to-gold-600 bg-clip-text text-transparent">
+                  {featured.title}
+                </span>
+              </h1>
+              {featured.nativeTitle ? (
+                <p className="mt-2 text-[0.7rem] tracking-[0.16em] text-ink-subtle">
+                  {featured.nativeTitle}
+                </p>
+              ) : null}
+
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                <RatingPill rating={featured.rating} />
+                <StatusPill status={featured.status} />
+                <TypePill type={featured.type} />
+              </div>
+              <p className="mt-2 text-[0.68rem] text-ink-muted">
+                {[featured.releaseYear, episodeCount].filter(Boolean).join(" · ")}
+              </p>
+
+              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-muted">
+                {featured.synopsis}
+              </p>
+
+              <div className="mt-4">
+                {watchEpisode != null ? (
+                  <Link
+                    href={`/watch/${featured.slug}?ep=${watchEpisode}`}
+                    className="btn btn-gold w-full"
+                  >
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                    Watch now
+                  </Link>
+                ) : (
+                  <Link href={`/anime/${featured.slug}`} className="btn btn-gold w-full">
+                    Detail
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            <Link
+              href={`/anime/${featured.slug}`}
+              className="relative block self-start overflow-hidden rounded-2xl border border-gold-500/40 bg-night-950/50 shadow-gold-glow"
+            >
+              <div className="relative aspect-[2/3] overflow-hidden">
+                <PosterImage
+                  src={featured.posterUrl}
+                  alt={`${featured.title} poster`}
+                  sizes="160px"
+                />
+              </div>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="shell relative hidden gap-12 py-16 pb-28 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24 lg:pb-32">
         <div key={`${featured.id}-copy`} className="animate-fade-up">
           <p className="eyebrow">
             <span aria-hidden="true" className="h-px w-10 bg-gold-500/60" />
@@ -144,17 +223,17 @@ export default function FeaturedHero({ items = [] }) {
           </div>
         </div>
 
-        <div className="relative hidden lg:block">
+        <div className="relative ml-auto w-full max-w-[360px]">
           <div
             aria-hidden="true"
-            className="absolute -inset-8 rounded-[3rem] bg-gold-500/10 blur-3xl animate-drift"
+            className="animate-drift pointer-events-none absolute -inset-10 rounded-[3rem] bg-gold-500/15 blur-3xl"
           />
           <Link
             key={`${featured.id}-poster`}
             href={`/anime/${featured.slug}`}
-            className="surface relative block rotate-2 overflow-hidden rounded-[2rem] p-2.5 transition duration-500 hover:rotate-0 hover:border-gold-500/40"
+            className="relative block overflow-hidden rounded-[1.6rem] border border-gold-500/35 bg-surface/30 p-2 shadow-gold-glow transition duration-500 hover:border-gold-400/60"
           >
-            <div className="relative aspect-[2/3] overflow-hidden rounded-[1.5rem]">
+            <div className="relative aspect-[2/3] overflow-hidden rounded-[1.15rem]">
               <PosterImage
                 src={featured.posterUrl}
                 alt={`${featured.title} poster`}

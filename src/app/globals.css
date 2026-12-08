@@ -226,6 +226,22 @@
     mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 25%, transparent 78%);
   }
 
+  .hero-glow {
+    background: radial-gradient(
+      circle,
+      rgba(212, 175, 55, 0.3) 0%,
+      rgba(255, 244, 214, 0.14) 36%,
+      transparent 70%
+    );
+  }
+
+  .hero-dots {
+    background-image: radial-gradient(rgba(245, 242, 233, 0.1) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: radial-gradient(ellipse 72% 82% at 70% 40%, black 8%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 82% at 70% 40%, black 8%, transparent 72%);
+  }
+
   .rail {
     @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2;
     scrollbar-width: none;

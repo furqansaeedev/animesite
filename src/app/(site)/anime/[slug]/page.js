@@ -139,20 +139,13 @@ async function AnimeDetail({ params }) {
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-white/5">
-        <div className="absolute inset-0">
-          <PosterImage src={backdrop} alt="" priority sizes="100vw" className="opacity-60" />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-night-950 via-night-950/85 to-night-950/35"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/20 to-transparent"
-          />
-        </div>
+      <section className="relative overflow-hidden border-b border-white/5 bg-night-950">
+        <div
+          aria-hidden="true"
+          className="hero-glow pointer-events-none absolute -top-40 right-[-20%] h-[26rem] w-[26rem] rounded-full blur-3xl lg:-top-48 lg:right-[-6%] lg:h-[38rem] lg:w-[38rem]"
+        />
 
-        <div className="shell relative py-12 lg:py-20">
+        <div className="shell relative pb-12 pt-10 lg:pb-16 lg:pt-14">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink-subtle transition hover:text-gold-200"
@@ -161,80 +154,99 @@ async function AnimeDetail({ params }) {
             Back to home
           </Link>
 
-          <div className="mt-6 grid gap-8 sm:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
-            <div className="mx-auto w-40 sm:mx-0 sm:w-full">
-              <div className="surface p-2">
+          <div className="mt-6 flex animate-fade-up flex-col items-center text-center">
+            <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 shadow-card">
+              <div className="relative aspect-[16/9] sm:aspect-[21/9]">
+                <PosterImage
+                  src={backdrop}
+                  alt=""
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  className="opacity-90"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-night-950/85 via-night-950/10 to-transparent"
+                />
+              </div>
+            </div>
+
+            <div className="relative -mt-14 w-32 sm:-mt-16 sm:w-40 lg:-mt-20 lg:w-48">
+              <div className="surface overflow-hidden rounded-2xl p-2 shadow-gold-glow">
                 <div className="relative aspect-[2/3] overflow-hidden rounded-xl">
                   <PosterImage
                     src={anime.posterUrl}
                     alt={`${anime.title} poster`}
                     priority
-                    sizes="(max-width: 640px) 160px, 250px"
+                    sizes="(max-width: 640px) 128px, (max-width: 1024px) 160px, 192px"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="animate-fade-up">
-              <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                {anime.title}
-              </h1>
-              {anime.nativeTitle ? (
-                <p className="mt-2 text-sm tracking-[0.18em] text-ink-subtle">
-                  {anime.nativeTitle}
-                </p>
-              ) : null}
-
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                <RatingPill rating={anime.rating} />
-                <StatusPill status={anime.status} />
-                <TypePill type={anime.type} />
-                <span className="text-xs text-ink-muted">
-                  {[anime.releaseYear, episodeCount].filter(Boolean).join(" · ")}
-                </span>
-              </div>
-
-              {genres.length ? (
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {genres.map((genre) => (
-                    <Link
-                      key={genre.slug}
-                      href={`/genres/${genre.slug}`}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-ink-muted transition hover:border-gold-500/40 hover:text-gold-200"
-                    >
-                      {genre.name}
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-
-              <p className="mt-6 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-ink-muted sm:text-base">
-                {anime.synopsis}
+            <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              {anime.title}
+            </h1>
+            {anime.nativeTitle ? (
+              <p className="mt-2 text-sm tracking-[0.18em] text-ink-subtle">
+                {anime.nativeTitle}
               </p>
+            ) : null}
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                {watchNowEpisode ? (
-                  <Link
-                    href={`/watch/${anime.slug}?ep=${watchNowEpisode.number}`}
-                    className="btn btn-gold"
-                  >
-                    <Play className="h-4 w-4" aria-hidden="true" />
-                    Watch now
-                  </Link>
-                ) : null}
-                <WatchlistButton
-                  animeId={anime.id}
-                  title={anime.title}
-                  initialSaved={saved}
-                  isAuthenticated={Boolean(user)}
-                  callbackUrl={`/anime/${anime.slug}`}
-                />
-                <Link href="#episodes" className="btn btn-outline">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              <RatingPill rating={anime.rating} />
+              <StatusPill status={anime.status} />
+              <TypePill type={anime.type} />
+              <span className="text-xs text-ink-muted">
+                {[anime.releaseYear, episodeCount].filter(Boolean).join(" · ")}
+              </span>
+            </div>
+
+            <div className="mt-7 flex w-full max-w-xl flex-col gap-3">
+              {watchNowEpisode ? (
+                <Link
+                  href={`/watch/${anime.slug}?ep=${watchNowEpisode.number}`}
+                  className="btn btn-gold w-full"
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  Watch now
+                </Link>
+              ) : null}
+              <div className="flex w-full flex-col gap-3 sm:flex-row">
+                <div className="flex-1 [&>button]:w-full">
+                  <WatchlistButton
+                    animeId={anime.id}
+                    title={anime.title}
+                    initialSaved={saved}
+                    isAuthenticated={Boolean(user)}
+                    callbackUrl={`/anime/${anime.slug}`}
+                    variant={watchNowEpisode ? "outline" : "primary"}
+                  />
+                </div>
+                <Link href="#episodes" className="btn btn-outline flex-1">
                   <Clapperboard className="h-4 w-4" aria-hidden="true" />
                   Episodes
                 </Link>
               </div>
             </div>
+
+            <p className="mt-6 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-ink-muted sm:text-base">
+              {anime.synopsis}
+            </p>
+
+            {genres.length ? (
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {genres.map((genre) => (
+                  <Link
+                    key={genre.slug}
+                    href={`/genres/${genre.slug}`}
+                    className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-ink-muted transition hover:border-gold-500/40 hover:text-gold-200"
+                  >
+                    {genre.name}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
