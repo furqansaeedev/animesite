@@ -692,37 +692,48 @@ export async function getWatchPageData(prisma, slug, requestedNumber) {
       posterUrl: true,
       bannerUrl: true,
       thumbnailUrl: true,
+      genres: { select: { genre: { select: { id: true } } } },
     },
   });
 
   if (!anime) return null;
 
   const now = new Date();
-  const rows = await prisma.episode.findMany({
-    where: { animeId: anime.id, isPublished: true },
-    orderBy: { number: "asc" },
-    select: {
-      id: true,
-      number: true,
-      title: true,
-      synopsis: true,
-      thumbnailUrl: true,
-      durationSeconds: true,
-      airDate: true,
-      mediaAssets: {
-        where: { isPublished: true },
-        select: {
-          id: true,
-          kind: true,
-          quality: true,
-          label: true,
-          url: true,
-          durationSeconds: true,
-          isDownloadable: true,
+  const [rows, outgoing, incoming] = await Promise.all([
+    prisma.episode.findMany({
+      where: { animeId: anime.id, isPublished: true },
+      orderBy: { number: "asc" },
+      select: {
+        id: true,
+        number: true,
+        title: true,
+        synopsis: true,
+        thumbnailUrl: true,
+        durationSeconds: true,
+        airDate: true,
+        mediaAssets: {
+          where: { isPublished: true },
+          select: {
+            id: true,
+            kind: true,
+            quality: true,
+            label: true,
+            url: true,
+            durationSeconds: true,
+            isDownloadable: true,
+          },
         },
       },
-    },
-  });
+    }),
+    prisma.animeRelation.findMany({
+      where: { fromAnimeId: anime.id, toAnime: { isPublished: true } },
+      select: { toAnime: { select: animeCardSelect } },
+    }),
+    prisma.animeRelation.findMany({
+      where: { toAnimeId: anime.id, fromAnime: { isPublished: true } },
+      select: { fromAnime: { select: animeCardSelect } },
+    }),
+  ]);
 
   // Future-dated episodes are visible in the catalog but not watchable yet.
   const episodes = rows.filter(
@@ -760,7 +771,40 @@ export async function getWatchPageData(prisma, slug, requestedNumber) {
     prevEpisode: index > 0 ? episodes[index - 1] : null,
     nextEpisode:
       index >= 0 && index < episodes.length - 1 ? episodes[index + 1] : null,
+    recommended: await getWatchRecommendations(prisma, anime, [
+      ...outgoing.map((entry) => entry.toAnime),
+      ...incoming.map((entry) => entry.fromAnime),
+    ]),
   };
+}
+
+async function getWatchRecommendations(prisma, anime, related) {
+  const recommended = [];
+  const seen = new Set([anime.id]);
+
+  for (const entry of related) {
+    if (recommended.length >= 8) break;
+    if (!entry || seen.has(entry.id)) continue;
+    seen.add(entry.id);
+    recommended.push(entry);
+  }
+
+  const genreIds = anime.genres.map((entry) => entry.genre.id);
+  if (recommended.length < 8 && genreIds.length) {
+    const fallback = await prisma.anime.findMany({
+      where: {
+        isPublished: true,
+        id: { notIn: [...seen] },
+        genres: { some: { genreId: { in: genreIds } } },
+      },
+      orderBy: [ratingOrder, { title: "asc" }],
+      take: 8 - recommended.length,
+      select: animeCardSelect,
+    });
+    recommended.push(...fallback);
+  }
+
+  return recommended;
 }
 
 export async function searchAnimeSuggestions(prisma, query, take = 8) {

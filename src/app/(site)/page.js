@@ -7,6 +7,7 @@ import EmptyState from "./_components/catalog/EmptyState";
 import PosterImage from "./_components/catalog/PosterImage";
 import SectionHeader from "./_components/catalog/SectionHeader";
 import { HeroSkeleton, SectionSkeleton } from "./_components/catalog/Skeletons";
+import AzNavigation from "./_components/AzNavigation";
 import BrandHero from "./_components/home/BrandHero";
 import ContinueWatchingSection from "./_components/home/ContinueWatchingSection";
 import EpisodeCard from "./_components/home/EpisodeCard";
@@ -350,6 +351,8 @@ export default function HomePage() {
       <Suspense fallback={null}>
         <HomeClosingCta />
       </Suspense>
+
+      <AzNavigation />
     </>
   );
 }

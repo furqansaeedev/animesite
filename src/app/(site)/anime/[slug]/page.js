@@ -141,14 +141,14 @@ async function AnimeDetail({ params }) {
     <div>
       <section className="relative overflow-hidden border-b border-white/5">
         <div className="absolute inset-0">
-          <PosterImage src={backdrop} alt="" priority sizes="100vw" className="opacity-40" />
+          <PosterImage src={backdrop} alt="" priority sizes="100vw" className="opacity-60" />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-night-950 via-night-950/90 to-night-950/50"
+            className="absolute inset-0 bg-gradient-to-r from-night-950 via-night-950/85 to-night-950/35"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/30 to-night-950/70"
+            className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/20 to-transparent"
           />
         </div>
 

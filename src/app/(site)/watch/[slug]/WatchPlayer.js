@@ -397,8 +397,24 @@ export default function WatchPlayer({
 
     const enter = () => setIsPip(true);
     const leave = () => setIsPip(false);
-    const fullscreenChange = () =>
-      setIsFullscreen(document.fullscreenElement === containerRef.current);
+    const fullscreenChange = () => {
+      const active = document.fullscreenElement === containerRef.current;
+      setIsFullscreen(active);
+
+      // Android/kiosk browsers support orientation locking; iOS Safari does not,
+      // so this stays a best-effort enhancement.
+      const orientation = window.screen?.orientation;
+      if (!orientation?.lock) return;
+      if (active) {
+        orientation.lock("landscape").catch(() => {});
+      } else {
+        try {
+          orientation.unlock?.();
+        } catch {
+          // Nothing was locked.
+        }
+      }
+    };
 
     video.addEventListener("enterpictureinpicture", enter);
     video.addEventListener("leavepictureinpicture", leave);

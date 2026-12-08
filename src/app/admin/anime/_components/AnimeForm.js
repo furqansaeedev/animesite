@@ -1,86 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { Loader2, Save, Upload } from "lucide-react";
+import { Loader2, Save } from "lucide-react";
 import { animePayloadSchema, ANIME_STATUSES, ANIME_TYPES } from "@/lib/validation/admin";
 import { Field, FormAlert, ToggleField } from "../../_components/Field";
 import { saveAnime } from "../actions";
-
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
-
-function ImageUpload({ kind, onUploaded }) {
-  const inputRef = useRef(null);
-  const [pending, setPending] = useState(false);
-
-  const handleFile = async (event) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) return;
-
-    if (!IMAGE_TYPES.includes(file.type)) {
-      toast.error("Use a JPG, PNG or WebP image.");
-      return;
-    }
-    if (file.size > MAX_IMAGE_BYTES) {
-      toast.error("Images must be 5 MB or smaller.");
-      return;
-    }
-
-    setPending(true);
-    const formData = new FormData();
-    formData.set("kind", kind);
-    formData.set("image", file);
-    try {
-      const response = await fetch("/api/admin/uploads/catalog-image", {
-        method: "POST",
-        body: formData,
-      });
-      const payload = await response.json().catch(() => null);
-      if (!response.ok || !payload?.data?.url) {
-        toast.error(payload?.error?.message ?? "Could not upload the image.");
-        return;
-      }
-      onUploaded(payload.data.url);
-      toast.success("Image uploaded.");
-    } catch {
-      toast.error("Could not upload the image. Try again.");
-    } finally {
-      setPending(false);
-    }
-  };
-
-  return (
-    <>
-      <input
-        ref={inputRef}
-        type="file"
-        accept={IMAGE_TYPES.join(",")}
-        className="sr-only"
-        onChange={handleFile}
-        disabled={pending}
-      />
-      <button
-        type="button"
-        onClick={() => inputRef.current?.click()}
-        disabled={pending}
-        className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold text-gold-300 transition hover:text-gold-200 disabled:opacity-60"
-      >
-        {pending ? (
-          <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
-        ) : (
-          <Upload className="h-3 w-3" aria-hidden="true" />
-        )}
-        {pending ? "Uploading…" : "Upload image"}
-      </button>
-    </>
-  );
-}
 
 const TYPE_LABELS = {
   TV: "TV series",
@@ -286,8 +215,8 @@ export default function AnimeForm({
       <section className="surface p-6">
         <h2 className="text-sm font-semibold text-ink">Media images</h2>
         <p className="mt-1 text-xs text-ink-subtle">
-          Upload a JPG, PNG or WebP up to 5 MB, or paste a site path such as
-          /images/anime/poster.jpg or a public https image URL.
+          Paste a site path such as /images/anime/poster.jpg or a public https
+          image URL. Preview appears below once a valid path is entered.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field
@@ -295,46 +224,24 @@ export default function AnimeForm({
             htmlFor="posterUrl"
             error={errors.posterUrl?.message}
           >
-            <div className="space-y-2">
-              <input
-                id="posterUrl"
-                className="input"
-                placeholder="/images/… or https://…"
-                {...register("posterUrl")}
-              />
-              <ImageUpload
-                kind="poster"
-                onUploaded={(url) =>
-                  setValue("posterUrl", url, {
-                    shouldDirty: true,
-                    shouldValidate: true,
-                  })
-                }
-              />
-            </div>
+            <input
+              id="posterUrl"
+              className="input"
+              placeholder="/images/… or https://…"
+              {...register("posterUrl")}
+            />
           </Field>
           <Field
             label="Banner URL"
             htmlFor="bannerUrl"
             error={errors.bannerUrl?.message}
           >
-            <div className="space-y-2">
-              <input
-                id="bannerUrl"
-                className="input"
-                placeholder="https://…"
-                {...register("bannerUrl")}
-              />
-              <ImageUpload
-                kind="banner"
-                onUploaded={(url) =>
-                  setValue("bannerUrl", url, {
-                    shouldDirty: true,
-                    shouldValidate: true,
-                  })
-                }
-              />
-            </div>
+            <input
+              id="bannerUrl"
+              className="input"
+              placeholder="https://…"
+              {...register("bannerUrl")}
+            />
           </Field>
           <Field
             label="Thumbnail URL"
@@ -342,23 +249,12 @@ export default function AnimeForm({
             error={errors.thumbnailUrl?.message}
             className="sm:col-span-2"
           >
-            <div className="space-y-2">
-              <input
-                id="thumbnailUrl"
-                className="input"
-                placeholder="https://…"
-                {...register("thumbnailUrl")}
-              />
-              <ImageUpload
-                kind="thumbnail"
-                onUploaded={(url) =>
-                  setValue("thumbnailUrl", url, {
-                    shouldDirty: true,
-                    shouldValidate: true,
-                  })
-                }
-              />
-            </div>
+            <input
+              id="thumbnailUrl"
+              className="input"
+              placeholder="https://…"
+              {...register("thumbnailUrl")}
+            />
           </Field>
           {posterUrl ? (
             <div>

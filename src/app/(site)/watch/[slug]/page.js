@@ -8,8 +8,11 @@ import {
   ChevronRight,
   Clapperboard,
   ListVideo,
+  Sparkles,
 } from "lucide-react";
+import AnimeCard from "../../_components/catalog/AnimeCard";
 import EmptyState from "../../_components/catalog/EmptyState";
+import PosterImage from "../../_components/catalog/PosterImage";
 import { PageSkeleton } from "../../_components/catalog/Skeletons";
 import WatchPlayer from "./WatchPlayer";
 import { getWatchPageData } from "@/lib/catalog";
@@ -43,6 +46,26 @@ export async function generateMetadata({ params }) {
   };
 }
 
+function RecommendedAnime({ items }) {
+  if (!items.length) return null;
+
+  return (
+    <section className="mt-12 border-t border-white/5 pt-10">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 className="inline-flex items-center gap-2 font-display text-xl font-semibold text-ink sm:text-2xl">
+          <Sparkles className="h-4 w-4 text-gold-300" aria-hidden="true" />
+          Recommended anime
+        </h2>
+      </div>
+      <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+        {items.map((item) => (
+          <AnimeCard key={item.id} anime={item} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 async function WatchContent({ params, searchParams }) {
   await connection();
   const { slug } = await params;
@@ -58,8 +81,16 @@ async function WatchContent({ params, searchParams }) {
 
   if (!data) notFound();
 
-  const { anime, episodes, episode, asset, hasEmbedOnly, prevEpisode, nextEpisode } =
-    data;
+  const {
+    anime,
+    episodes,
+    episode,
+    asset,
+    hasEmbedOnly,
+    prevEpisode,
+    nextEpisode,
+    recommended,
+  } = data;
 
   const user = await getCurrentUser();
   const progress =
@@ -103,6 +134,7 @@ async function WatchContent({ params, searchParams }) {
           action={{ href: `/anime/${anime.slug}`, label: "Back to details" }}
           className="mt-8"
         />
+        <RecommendedAnime items={recommended} />
       </div>
     );
   }
@@ -122,7 +154,7 @@ async function WatchContent({ params, searchParams }) {
         </p>
       </div>
 
-      <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+      <div className="mt-5">
         <div className="min-w-0">
           {initialSource ? (
             <WatchPlayer
@@ -200,62 +232,94 @@ async function WatchContent({ params, searchParams }) {
               </Link>
             ) : null}
           </div>
-        </div>
 
-        <aside className="surface overflow-hidden">
-          <div className="flex items-center justify-between gap-3 border-b border-white/5 px-4 py-3">
-            <h2 className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
-              <ListVideo className="h-4 w-4 text-gold-300" aria-hidden="true" />
-              Episodes
-            </h2>
-            <span className="text-xs text-ink-subtle">
-              {episodes.length} available
-            </span>
-          </div>
-          <ol className="max-h-[560px] overflow-y-auto">
-            {episodes.map((item) => {
-              const active = item.id === episode.id;
-              const playable = item.mediaAssets.some(
-                (entry) => entry.kind === "HLS" || entry.kind === "MP4",
-              );
+          <section className="mt-10">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 className="inline-flex items-center gap-2 font-display text-xl font-semibold text-ink sm:text-2xl">
+                <ListVideo className="h-4 w-4 text-gold-300" aria-hidden="true" />
+                Episodes
+              </h2>
+              <p className="text-xs uppercase tracking-[0.2em] text-ink-subtle">
+                {episodes.length} available
+              </p>
+            </div>
 
-              return (
-                <li key={item.id}>
-                  <Link
-                    href={hrefForEpisode(item.number)}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-start gap-3 border-b border-white/5 px-4 py-3 transition last:border-0 ${
-                      active
-                        ? "bg-gold-500/10 text-gold-100"
-                        : "text-ink-muted hover:bg-white/[0.03] hover:text-ink"
-                    }`}
-                  >
-                    <span
-                      className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg border text-xs font-semibold ${
+            <ol className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {episodes.map((item) => {
+                const active = item.id === episode.id;
+                const playable = item.mediaAssets.some(
+                  (entry) => entry.kind === "HLS" || entry.kind === "MP4",
+                );
+                const duration = formatDuration(item.durationSeconds);
+                const image =
+                  item.thumbnailUrl ??
+                  anime.bannerUrl ??
+                  anime.thumbnailUrl ??
+                  anime.posterUrl;
+
+                return (
+                  <li key={item.id}>
+                    <Link
+                      href={hrefForEpisode(item.number)}
+                      aria-current={active ? "page" : undefined}
+                      className={`group block overflow-hidden rounded-xl border transition duration-300 ${
                         active
-                          ? "border-gold-500/40 bg-gold-500/15 text-gold-200"
-                          : "border-white/10 bg-white/[0.03] text-ink-subtle"
+                          ? "border-gold-500/60 bg-gold-500/10"
+                          : "border-white/5 bg-surface/60 hover:border-gold-500/35"
                       }`}
                     >
-                      {item.number}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">
-                        {item.title}
-                      </span>
-                      <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.66rem] text-ink-subtle">
-                        {formatDuration(item.durationSeconds) ?? "Duration TBA"}
-                        {!playable ? (
-                          <span className="text-gold-300/80">No source</span>
+                      <div className="relative aspect-video overflow-hidden bg-midnight-900">
+                        <PosterImage
+                          src={image}
+                          alt={`${anime.title} episode ${item.number}`}
+                          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 240px"
+                          className="transition duration-500 group-hover:scale-105"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-night-950/75 via-night-950/5 to-transparent"
+                        />
+                        <span
+                          className={`absolute left-2 top-2 rounded-md border px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.12em] backdrop-blur ${
+                            active
+                              ? "border-gold-500/50 bg-gold-500/20 text-gold-100"
+                              : "border-white/10 bg-night-950/75 text-ink-muted"
+                          }`}
+                        >
+                          1x{item.number}
+                        </span>
+                        {duration ? (
+                          <span className="absolute bottom-2 right-2 rounded bg-night-950/80 px-1.5 py-0.5 text-[0.6rem] font-medium text-ink-muted">
+                            {duration}
+                          </span>
                         ) : null}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </aside>
+                        {!playable ? (
+                          <span className="absolute bottom-2 left-2 rounded bg-night-950/80 px-1.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-gold-300/90">
+                            No source
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="px-3 py-2.5">
+                        <p
+                          className={`line-clamp-1 text-sm font-medium ${
+                            active ? "text-gold-100" : "text-ink"
+                          }`}
+                        >
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 text-[0.62rem] uppercase tracking-[0.16em] text-ink-subtle">
+                          Episode {item.number}
+                        </p>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+
+          <RecommendedAnime items={recommended} />
+        </div>
       </div>
     </div>
   );
