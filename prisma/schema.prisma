@@ -91,6 +91,12 @@ enum NotificationAudience {
   SPECIFIC
 }
 
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 // ---------------------------------------------------------------------------
 // Authentication (Auth.js compatible)
 // ---------------------------------------------------------------------------
@@ -233,6 +239,7 @@ model Anime {
   posterUrl    String
   bannerUrl    String?
   thumbnailUrl String?
+  languages    String[] @default([])
 
   seoTitle       String?
   seoDescription String?
@@ -378,6 +385,20 @@ model ReleaseSchedule {
   anime Anime @relation(fields: [animeId], references: [id], onDelete: Cascade)
 
   @@index([dayOfWeek, isActive])
+}
+
+// Public "request an anime" submissions from the schedule page.
+model AnimeRequest {
+  id              String        @id @default(cuid())
+  title           String
+  normalizedTitle String        @unique
+  note            String?
+  status          RequestStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
 }
 
 // ---------------------------------------------------------------------------

@@ -13,6 +13,7 @@ const LIMITS = {
   token: { window: "1h", max: 10 },
   upload: { window: "1h", max: 20 },
   review: { window: "1h", max: 10 },
+  request: { window: "1h", max: 8 },
   sensitive: { window: "15m", max: 10 },
   media: { window: "60s", max: 300 },
 };

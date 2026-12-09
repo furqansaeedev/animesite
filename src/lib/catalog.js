@@ -4,6 +4,7 @@ import {
   CATALOG_SORTS,
 } from "@/lib/anime-meta";
 import { getPagination, getPaginationMeta } from "@/lib/pagination";
+import { getNextReleaseDate } from "@/lib/schedule";
 
 export const animeCardSelect = {
   id: true,
@@ -408,48 +409,85 @@ export async function getRecentEpisodes(prisma, take = 8) {
   });
 }
 
-export async function getUpcomingEpisodes(prisma, take = 20) {
-  return prisma.episode.findMany({
-    where: {
-      isPublished: true,
-      airDate: { gt: new Date() },
-      anime: { isPublished: true },
-    },
-    orderBy: { airDate: "asc" },
-    take,
-    select: {
-      id: true,
-      number: true,
-      title: true,
-      airDate: true,
-      thumbnailUrl: true,
-      anime: { select: episodeAnimeSelect },
-    },
-  });
-}
+const scheduleCardSelect = {
+  id: true,
+  slug: true,
+  title: true,
+  type: true,
+  status: true,
+  releaseYear: true,
+  totalEpisodes: true,
+  posterUrl: true,
+  thumbnailUrl: true,
+  languages: true,
+};
 
-export async function getReleaseSchedule(prisma) {
-  return prisma.releaseSchedule.findMany({
-    where: { isActive: true, anime: { isPublished: true } },
-    orderBy: [{ dayOfWeek: "asc" }, { releaseTime: "asc" }],
-    select: {
-      id: true,
-      dayOfWeek: true,
-      releaseTime: true,
-      timezone: true,
-      nextEpisodeNumber: true,
-      anime: {
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          status: true,
-          posterUrl: true,
-          thumbnailUrl: true,
+export async function getScheduleBoard(prisma) {
+  const now = new Date();
+  const [ongoingRows, upcomingRows] = await Promise.all([
+    prisma.anime.findMany({
+      where: { isPublished: true, status: "ONGOING" },
+      orderBy: { title: "asc" },
+      select: {
+        ...scheduleCardSelect,
+        season: { select: { name: true, year: true, quarter: true } },
+        releaseSchedule: {
+          select: {
+            dayOfWeek: true,
+            releaseTime: true,
+            timezone: true,
+            nextEpisodeNumber: true,
+            isActive: true,
+          },
         },
       },
-    },
-  });
+    }),
+    prisma.anime.findMany({
+      where: { isPublished: true, status: "UPCOMING" },
+      orderBy: [{ releaseYear: "asc" }, { title: "asc" }],
+      select: {
+        ...scheduleCardSelect,
+        season: {
+          select: { name: true, year: true, quarter: true, startsAt: true },
+        },
+      },
+    }),
+  ]);
+
+  const ongoing = ongoingRows
+    .map(({ releaseSchedule, ...anime }) => {
+      const slot = releaseSchedule?.isActive === false ? null : releaseSchedule;
+      const nextAirAt = slot ? getNextReleaseDate(slot, now) : null;
+
+      return {
+        ...anime,
+        schedule: slot
+          ? {
+              dayOfWeek: slot.dayOfWeek,
+              releaseTime: slot.releaseTime,
+              timezone: slot.timezone,
+              nextEpisodeNumber: slot.nextEpisodeNumber,
+            }
+          : null,
+        nextAirAt: nextAirAt ? nextAirAt.toISOString() : null,
+      };
+    })
+    .sort((a, b) => {
+      if (!a.nextAirAt && !b.nextAirAt) return a.title.localeCompare(b.title);
+      if (!a.nextAirAt) return 1;
+      if (!b.nextAirAt) return -1;
+      return a.nextAirAt.localeCompare(b.nextAirAt);
+    });
+
+  const upcoming = upcomingRows.map(({ season, ...anime }) => ({
+    ...anime,
+    season: season
+      ? { name: season.name, year: season.year, quarter: season.quarter }
+      : null,
+    nextAirAt: season?.startsAt ? season.startsAt.toISOString() : null,
+  }));
+
+  return { ongoing, upcoming };
 }
 
 export async function getGenreSections(

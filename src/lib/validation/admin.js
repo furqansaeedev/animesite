@@ -141,6 +141,21 @@ export const animePayloadSchema = z.object({
   studio: optionalText(120),
   rating: z.number().min(0).max(10).optional().nullable(),
   totalEpisodes: optionalInt(1, 5000),
+  languages: z
+    .string()
+    .max(240, "Keep the language list under 240 characters.")
+    .optional()
+    .transform((value) =>
+      (value ?? "")
+        .split(",")
+        .map((entry) => entry.trim())
+        .filter(Boolean),
+    )
+    .refine(
+      (list) =>
+        list.length <= 8 && list.every((entry) => entry.length <= 40),
+      "Use up to 8 languages, each 40 characters or fewer.",
+    ),
   isFeatured: z.boolean().optional(),
   isPublished: z.boolean().optional(),
   seasonId: z

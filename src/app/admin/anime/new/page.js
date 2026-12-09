@@ -56,6 +56,7 @@ export default async function NewAnimePage() {
             studio: "",
             rating: null,
             totalEpisodes: null,
+            languages: "",
             posterUrl: "",
             bannerUrl: "",
             thumbnailUrl: "",

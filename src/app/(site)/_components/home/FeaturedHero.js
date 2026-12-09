@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import PosterImage from "../catalog/PosterImage";
+import SiteMoon from "@/app/_components/SiteMoon";
 import {
   RatingPill,
   StatusPill,
@@ -42,7 +43,6 @@ export default function FeaturedHero({ items = [] }) {
   const featured = items[index];
   if (!featured) return null;
 
-  const backdrop = featured.bannerUrl ?? featured.posterUrl;
   const seasonLabel = getSeasonLabel(featured.season);
   const episodeCount = formatEpisodeCount(featured.totalEpisodes);
   const genres = featured.genres.map((entry) => entry.genre);
@@ -53,43 +53,51 @@ export default function FeaturedHero({ items = [] }) {
 
   return (
     <section className="relative overflow-hidden border-b border-white/5">
-      <div key={featured.id} className="absolute inset-0 animate-fade-in">
-        <div className="animate-hero-zoom absolute inset-0 overflow-hidden">
-          <PosterImage
-            src={backdrop}
-            alt=""
-            priority={index === 0}
-            sizes="100vw"
-            className="opacity-70"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/60 to-night-950/10"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/10 to-night-950/20"
-        />
-        <div
-          aria-hidden="true"
-          className="hero-glow pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full blur-3xl lg:hidden"
-        />
-        <div
-          aria-hidden="true"
-          className="hero-glow pointer-events-none absolute -top-40 right-[-6%] hidden h-[36rem] w-[36rem] rounded-full blur-3xl lg:block"
-        />
-        <div
-          aria-hidden="true"
-          className="hero-dots pointer-events-none absolute inset-0 hidden lg:block"
-        />
+      {/* Every slide stays mounted so switching crossfades between two loaded
+          images instead of unmounting to a blank backdrop. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {items.map((item, itemIndex) => (
+          <div
+            key={item.id}
+            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+              itemIndex === index ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <div
+              className={`absolute inset-0 overflow-hidden ${
+                itemIndex === index ? "animate-hero-zoom" : ""
+              }`}
+            >
+              <PosterImage
+                src={item.bannerUrl ?? item.posterUrl}
+                alt=""
+                priority={itemIndex === 0}
+                sizes="100vw"
+                className="opacity-70"
+              />
+            </div>
+          </div>
+        ))}
       </div>
 
+      {/* Static overlays live outside the slide layers so gradients, glow, and
+          dots never blink during a transition. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/60 to-night-950/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/10 to-night-950/20" />
+        <div className="hero-glow absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full blur-3xl lg:hidden" />
+        <div className="hero-glow absolute -top-40 right-[-6%] hidden h-[36rem] w-[36rem] rounded-full blur-3xl lg:block" />
+        <div className="hero-dots absolute inset-0 hidden lg:block" />
+      </div>
+
+      {/* Above the slide backdrops and gradients, below the hero content. */}
+      <SiteMoon
+        sizes="(min-width: 1280px) 144px, (min-width: 1024px) 128px, (min-width: 640px) 80px, 64px"
+        className="hero-moon absolute right-6 top-1 h-16 w-16 sm:right-10 sm:h-20 sm:w-20 lg:left-[58%] lg:right-auto lg:top-8 lg:h-32 lg:w-32 xl:left-[62%] xl:h-36 xl:w-36"
+      />
+
       <div className="shell relative pb-28 pt-14 lg:hidden">
-        <div
-          key={`${featured.id}-mobile`}
-          className="animate-fade-up relative overflow-hidden rounded-3xl border border-gold-500/25 bg-night-950/70 p-5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-        >
+        <div className="animate-fade-up relative overflow-hidden rounded-3xl border border-gold-500/25 bg-night-950/70 p-5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <p className="eyebrow">
             <span aria-hidden="true" className="h-px w-8 bg-gold-500/60" />
             <span className="text-gold-300">#{String(index + 1).padStart(2, "0")}</span>{" "}
@@ -97,47 +105,63 @@ export default function FeaturedHero({ items = [] }) {
           </p>
 
           <div className="mt-4 grid grid-cols-[minmax(0,1fr)_6rem] gap-4 sm:grid-cols-[minmax(0,1fr)_7.5rem]">
-            <div className="min-w-0">
-              <h1 className="font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-                <span className="bg-gradient-to-br from-gold-100 via-gold-300 to-gold-600 bg-clip-text text-transparent">
-                  {featured.title}
-                </span>
-              </h1>
-              {featured.nativeTitle ? (
-                <p className="mt-2 text-[0.7rem] tracking-[0.16em] text-ink-subtle">
-                  {featured.nativeTitle}
-                </p>
-              ) : null}
+            <div className="grid min-w-0">
+              {items.map((item, itemIndex) => {
+                const active = itemIndex === index;
+                const itemEpisode = item.episodes?.[0]?.number ?? null;
+                const itemEpisodeCount = formatEpisodeCount(item.totalEpisodes);
 
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <RatingPill rating={featured.rating} />
-                <StatusPill status={featured.status} />
-                <TypePill type={featured.type} />
-              </div>
-              <p className="mt-2 text-[0.68rem] text-ink-muted">
-                {[featured.releaseYear, episodeCount].filter(Boolean).join(" · ")}
-              </p>
-
-              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-muted">
-                {featured.synopsis}
-              </p>
-
-              <div className="mt-4">
-                {watchEpisode != null ? (
-                  <Link
-                    href={`/watch/${featured.slug}?ep=${watchEpisode}`}
-                    className="btn btn-gold w-full"
+                return (
+                  <div
+                    key={item.id}
+                    aria-hidden={active ? undefined : "true"}
+                    className={`col-start-1 row-start-1 min-w-0 ${
+                      active ? "animate-fade-up" : "invisible"
+                    }`}
                   >
-                    <Play className="h-4 w-4" aria-hidden="true" />
-                    Watch now
-                  </Link>
-                ) : (
-                  <Link href={`/anime/${featured.slug}`} className="btn btn-gold w-full">
-                    Detail
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
+                    <h1 className="font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+                      <span className="bg-gradient-to-br from-gold-100 via-gold-300 to-gold-600 bg-clip-text text-transparent">
+                        {item.title}
+                      </span>
+                    </h1>
+                    {item.nativeTitle ? (
+                      <p className="mt-2 text-[0.7rem] tracking-[0.16em] text-ink-subtle">
+                        {item.nativeTitle}
+                      </p>
+                    ) : null}
+
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      <RatingPill rating={item.rating} />
+                      <StatusPill status={item.status} />
+                      <TypePill type={item.type} />
+                    </div>
+                    <p className="mt-2 text-[0.68rem] text-ink-muted">
+                      {[item.releaseYear, itemEpisodeCount].filter(Boolean).join(" · ")}
+                    </p>
+
+                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-muted">
+                      {item.synopsis}
+                    </p>
+
+                    <div className="mt-4">
+                      {itemEpisode != null ? (
+                        <Link
+                          href={`/watch/${item.slug}?ep=${itemEpisode}`}
+                          className="btn btn-gold w-full"
+                        >
+                          <Play className="h-4 w-4" aria-hidden="true" />
+                          Watch now
+                        </Link>
+                      ) : (
+                        <Link href={`/anime/${item.slug}`} className="btn btn-gold w-full">
+                          Detail
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             <Link
@@ -145,11 +169,21 @@ export default function FeaturedHero({ items = [] }) {
               className="relative block self-start overflow-hidden rounded-2xl border border-gold-500/40 bg-night-950/50 shadow-gold-glow"
             >
               <div className="relative aspect-[2/3] overflow-hidden">
-                <PosterImage
-                  src={featured.posterUrl}
-                  alt={`${featured.title} poster`}
-                  sizes="160px"
-                />
+                {items.map((item, itemIndex) => (
+                  <div
+                    key={item.id}
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      itemIndex === index ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <PosterImage
+                      src={item.posterUrl}
+                      alt={itemIndex === index ? `${item.title} poster` : ""}
+                      priority={itemIndex === 0}
+                      sizes="160px"
+                    />
+                  </div>
+                ))}
               </div>
             </Link>
           </div>
@@ -231,18 +265,25 @@ export default function FeaturedHero({ items = [] }) {
             className="animate-drift pointer-events-none absolute -inset-10 rounded-[3rem] bg-gold-500/15 blur-3xl"
           />
           <Link
-            key={`${featured.id}-poster`}
             href={`/anime/${featured.slug}`}
             className="relative block overflow-hidden rounded-[1.6rem] border border-gold-500/35 bg-surface/30 p-2 shadow-gold-glow transition duration-500 hover:border-gold-400/60"
           >
             <div className="relative aspect-[2/3] overflow-hidden rounded-[1.15rem]">
-              <PosterImage
-                src={featured.posterUrl}
-                alt={`${featured.title} poster`}
-                priority
-                sizes="(max-width: 1024px) 0px, 420px"
-                className="animate-fade-in"
-              />
+              {items.map((item, itemIndex) => (
+                <div
+                  key={item.id}
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    itemIndex === index ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <PosterImage
+                    src={item.posterUrl}
+                    alt={itemIndex === index ? `${item.title} poster` : ""}
+                    priority={itemIndex === 0}
+                    sizes="(max-width: 1024px) 0px, 420px"
+                  />
+                </div>
+              ))}
             </div>
           </Link>
         </div>

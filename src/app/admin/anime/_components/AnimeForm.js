@@ -209,6 +209,20 @@ export default function AnimeForm({
               {...numberRegister(register, "totalEpisodes")}
             />
           </Field>
+          <Field
+            label="Languages"
+            htmlFor="languages"
+            error={errors.languages?.message}
+            hint="Comma-separated, e.g. Japanese, English subtitles."
+            className="sm:col-span-2"
+          >
+            <input
+              id="languages"
+              className="input"
+              placeholder="Japanese, English subtitles"
+              {...register("languages")}
+            />
+          </Field>
         </div>
       </section>
 

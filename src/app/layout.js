@@ -1,5 +1,6 @@
 import { Cinzel, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
+import SiteMoon from "./_components/SiteMoon";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -61,12 +62,13 @@ export default function RootLayout({ children }) {
       <body>
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+          className="global-moon pointer-events-none fixed inset-0 -z-10 overflow-hidden"
         >
-          <div className="absolute -right-28 -top-32 h-64 w-64 sm:h-80 sm:w-80">
-            <div className="absolute -inset-14 rounded-full bg-gold-500/10 blur-3xl" />
-            <div className="site-moon absolute inset-0 rounded-full opacity-70" />
-          </div>
+          <SiteMoon
+            priority
+            sizes="(min-width: 1024px) 128px, (min-width: 640px) 96px, 80px"
+            className="absolute right-8 top-20 h-20 w-20 sm:right-12 sm:top-24 sm:h-24 sm:w-24 lg:h-32 lg:w-32"
+          />
         </div>
         {children}
         <Toaster theme="dark" position="bottom-right" closeButton />

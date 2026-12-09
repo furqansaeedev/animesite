@@ -68,6 +68,7 @@ export async function saveAnime({ id = null, values }) {
     studio: data.studio,
     rating: data.rating ?? null,
     totalEpisodes: data.totalEpisodes ?? null,
+    languages: data.languages ?? [],
     posterUrl: data.posterUrl,
     bannerUrl: data.bannerUrl,
     thumbnailUrl: data.thumbnailUrl,

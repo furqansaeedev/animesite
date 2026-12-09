@@ -252,19 +252,12 @@
     -webkit-mask-image: radial-gradient(ellipse 72% 82% at 70% 40%, black 8%, transparent 72%);
   }
 
-  .site-moon {
-    background: radial-gradient(
-      circle at 36% 32%,
-      #fff9ea 0%,
-      #f8e5ad 35%,
-      #e6c76e 65%,
-      #c09b2f 88%,
-      #8a6c19 100%
-    );
-    box-shadow:
-      inset -20px -24px 60px rgba(3, 5, 9, 0.55),
-      0 0 80px 24px rgba(212, 175, 55, 0.14);
+  /* The home hero paints its own moon above the artwork; drop the fixed one
+     so a single moon shows instead of a duplicate behind the backdrop. */
+  body:has(.hero-moon) .global-moon {
+    display: none;
   }
+
 
   .rail {
     @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2;
