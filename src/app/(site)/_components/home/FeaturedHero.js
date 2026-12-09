@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import PosterImage from "../catalog/PosterImage";
-import SiteMoon from "@/app/_components/SiteMoon";
 import {
   RatingPill,
   StatusPill,
@@ -91,11 +90,6 @@ export default function FeaturedHero({ items = [] }) {
       </div>
 
       {/* Above the slide backdrops and gradients, below the hero content. */}
-      <SiteMoon
-        sizes="(min-width: 1280px) 144px, (min-width: 1024px) 128px, (min-width: 640px) 80px, 64px"
-        className="hero-moon absolute right-6 top-1 h-16 w-16 sm:right-10 sm:h-20 sm:w-20 lg:left-[58%] lg:right-auto lg:top-8 lg:h-32 lg:w-32 xl:left-[62%] xl:h-36 xl:w-36"
-      />
-
       <div className="shell relative pb-28 pt-14 lg:hidden">
         <div className="animate-fade-up relative overflow-hidden rounded-3xl border border-gold-500/25 bg-night-950/70 p-5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <p className="eyebrow">

@@ -104,6 +104,8 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -132,23 +134,15 @@
     outline-offset: 3px;
   }
 
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #04070d;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #1b2942;
-    border: 2px solid #04070d;
-    border-radius: 999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #2a3d61;
+    display: none;
+    width: 0;
+    height: 0;
   }
 }
 
@@ -251,13 +245,6 @@
     mask-image: radial-gradient(ellipse 72% 82% at 70% 40%, black 8%, transparent 72%);
     -webkit-mask-image: radial-gradient(ellipse 72% 82% at 70% 40%, black 8%, transparent 72%);
   }
-
-  /* The home hero paints its own moon above the artwork; drop the fixed one
-     so a single moon shows instead of a duplicate behind the backdrop. */
-  body:has(.hero-moon) .global-moon {
-    display: none;
-  }
-
 
   .rail {
     @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2;

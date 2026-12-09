@@ -1,22 +1,68 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { CalendarDays, Radio } from "lucide-react";
 import EmptyState from "../catalog/EmptyState";
 import ScheduleCard from "./ScheduleCard";
 import RequestAnime from "./RequestAnime";
+import { WEEKDAY_LABELS, getWeekdayFromDate } from "@/lib/anime-meta";
 
 const TABS = [
   { id: "ongoing", label: "Ongoing anime", icon: Radio },
   { id: "upcoming", label: "Upcoming", icon: CalendarDays },
 ];
 
+const DAY_FILTERS = [
+  { id: "TODAY", label: "Today" },
+  { id: "MONDAY", label: "Mon" },
+  { id: "TUESDAY", label: "Tue" },
+  { id: "WEDNESDAY", label: "Wed" },
+  { id: "THURSDAY", label: "Thu" },
+  { id: "FRIDAY", label: "Fri" },
+  { id: "SATURDAY", label: "Sat" },
+  { id: "SUNDAY", label: "Sun" },
+];
+
+function subscribeToDayChange(onChange) {
+  const now = new Date();
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const timer = setTimeout(
+    onChange,
+    nextMidnight.getTime() - now.getTime() + 1_000,
+  );
+  return () => clearTimeout(timer);
+}
+
+function getTodayName() {
+  return getWeekdayFromDate();
+}
+
+function getServerTodayName() {
+  return null;
+}
+
 export default function ScheduleBoard({ ongoing, upcoming }) {
   const [tab, setTab] = useState("ongoing");
+  const [day, setDay] = useState("TODAY");
   const baseId = useId();
   const tabRefs = useRef({});
 
-  const items = tab === "ongoing" ? ongoing : upcoming;
+  const todayName = useSyncExternalStore(
+    subscribeToDayChange,
+    getTodayName,
+    getServerTodayName,
+  );
+  const activeDay = day === "TODAY" ? todayName : day;
+  const filteredOngoing =
+    activeDay === null
+      ? ongoing
+      : ongoing.filter(
+          (item) => !item.schedule || item.schedule.dayOfWeek === activeDay,
+        );
+
+  const items = tab === "ongoing" ? filteredOngoing : upcoming;
+  const selectedDayLabel =
+    DAY_FILTERS.find((filter) => filter.id === day)?.label ?? "this day";
 
   const onTabKeyDown = (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -73,6 +119,34 @@ export default function ScheduleBoard({ ongoing, upcoming }) {
         })}
       </div>
 
+      {tab === "ongoing" ? (
+        <div
+          role="group"
+          aria-label="Filter ongoing releases by day"
+          className="mt-4 flex flex-wrap items-center gap-1.5"
+        >
+          {DAY_FILTERS.map((filter) => {
+            const selected = day === filter.id;
+
+            return (
+              <button
+                key={filter.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setDay(filter.id)}
+                className={`rounded-full border px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em] transition ${
+                  selected
+                    ? "border-gold-500/40 bg-gold-500/15 text-gold-200"
+                    : "border-white/10 bg-night-950/60 text-ink-muted hover:border-gold-500/30 hover:text-gold-200"
+                }`}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       <div
         role="tabpanel"
         id={`${baseId}-${tab}-panel`}
@@ -85,17 +159,25 @@ export default function ScheduleBoard({ ongoing, upcoming }) {
               <ScheduleCard key={item.id} item={item} />
             ))}
           </div>
-        ) : tab === "ongoing" ? (
-          <EmptyState
-            icon={Radio}
-            title="Nothing airing right now"
-            description="Titles marked as ongoing appear here with their weekly release slot as soon as they are published."
-          />
-        ) : (
+        ) : tab === "upcoming" ? (
           <EmptyState
             icon={CalendarDays}
             title="No upcoming titles yet"
             description="Announced anime appear here with their season and release window once they are added to the catalog."
+          />
+        ) : ongoing.length ? (
+          <EmptyState
+            icon={CalendarDays}
+            title={`Nothing airing on ${selectedDayLabel}`}
+            description={`No ongoing titles have a ${
+              WEEKDAY_LABELS[activeDay] ?? selectedDayLabel
+            } release slot yet.`}
+          />
+        ) : (
+          <EmptyState
+            icon={Radio}
+            title="Nothing airing right now"
+            description="Titles marked as ongoing appear here with their weekly release slot as soon as they are published."
           />
         )}
       </div>
